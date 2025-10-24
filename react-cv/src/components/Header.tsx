@@ -22,7 +22,6 @@ export default function Header(){
           <Box sx={{ display: "flex", gap: 2 }}>
             <NavLink to="/" style={linkStyle}>HOME</NavLink>
             <NavLink to="/projects" style={linkStyle}>PROJECTS</NavLink>
-            <NavLink to="/artworks" style={linkStyle}>ARTWORKS</NavLink>
             <NavLink to="/contact" style={linkStyle}>CONTACT</NavLink>
           </Box>
           {!isAuthenticated ? (
