@@ -1,20 +1,37 @@
-import { Box, Typography } from "@mui/material";
-import ProjectCard from "../components/ProjectCard";
+import { useEffect, useState } from "react";
+import { ProjectsApi, Project } from "../services/projects";
+import { useForm } from "react-hook-form";
 
-const projects = [
-  { title:"PropControl", description:"Microservicios Go + React + MySQL", img:"https://picsum.photos/seed/prop/640/360" },
-  { title:"CV Angular", description:"TP2: Angular + PrimeNG + Interceptor", img:"https://picsum.photos/seed/angular/640/360" },
-  { title:"CG Labs", description:"Pyglet + ModernGL + Shaders", img:"https://picsum.photos/seed/cg/640/360" },
-];
+export default function Projects() {
+  const [items, setItems] = useState<Project[]>([]);
+  const { register, handleSubmit, reset } = useForm<{ title: string; body: string }>();
 
-export default function Projects(){
+  useEffect(() => { ProjectsApi.list().then(setItems); }, []);
+
+  async function onCreate(data: { title: string; body: string }) {
+    const created = await ProjectsApi.create(data);
+    setItems((prev) => [created, ...prev]);
+    reset();
+  }
+
   return (
-    <Box className="container">
-      <Typography variant="h4" gutterBottom>Proyectos</Typography>
-      <div className="grid">
-        {projects.map((p) => (<ProjectCard key={p.title} {...p}/>))}
-      </div>
-    </Box>
+    <div className="container">
+      <h2>Proyectos</h2>
+
+      <form onSubmit={handleSubmit(onCreate)} className="card">
+        <input placeholder="Título" {...register("title", { required: true, minLength: 3 })} />
+        <textarea placeholder="Descripción" {...register("body", { required: true, minLength: 5 })} />
+        <button type="submit">Agregar</button>
+      </form>
+
+      <ul className="grid">
+        {items.map(p => (
+          <li key={p.id} className="card">
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
-
