@@ -1,6 +1,10 @@
 import { http } from "../api/http";
 
-export type Project = { id?: number; title: string; body: string };
+export interface Project {
+  id?: number;
+  title: string;
+  body: string;
+}
 
 export const ProjectsService = {
   async list(): Promise<Project[]> {

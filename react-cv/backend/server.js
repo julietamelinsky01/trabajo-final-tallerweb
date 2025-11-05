@@ -15,6 +15,11 @@ let projects = [
 
 const userDb = { email: "juli@example.com", password: "123456", name: "Julieta" };
 
+// Ruta de salud para verificar que el servidor está funcionando
+app.get("/api", (req, res) => {
+  res.json({ message: "API funcionando correctamente", version: "1.0.0" });
+});
+
 app.post("/api/auth/login", (req, res) => {
   const { email, password } = req.body || {};
   if (email === userDb.email && password === userDb.password) {
